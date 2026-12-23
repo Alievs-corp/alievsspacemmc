@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import type { Permission } from '@/lib/api';
 import { roleLabel } from './ui';
 import { LanguageModal } from './LanguageModal';
+import { FinanceBell } from './FinanceBell';
 import logoMark from '../../assets/images/logo-dark.png';
 
 interface AdminLayoutProps {
@@ -235,6 +236,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
+            {isSuperAdmin && <FinanceBell />}
             <Link
               to="/crm"
               className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-2 text-sm text-text-muted transition-colors hover:bg-surface-3 hover:text-text"

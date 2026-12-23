@@ -19,6 +19,15 @@ export default {
         unsaved: 'You have unsaved changes',
         loadFailed: 'Could not load the finance sheet.',
         confirmRemoveSalary: 'Remove this employee? Their monthly payments are deleted too after you save.',
+        reminders: {
+          title: 'Payment reminders',
+          empty: 'Nothing to pay today or tomorrow.',
+          today: 'Today',
+          tomorrow: 'Tomorrow',
+          salary: 'Pay salary',
+          debt: 'Pay debt',
+          income: 'Expected payment',
+        },
         payments: {
           open: 'Monthly payments',
           close: 'Hide monthly payments',
@@ -52,6 +61,8 @@ export default {
           card: 'Card',
           cash: 'Cash',
           bonus: 'Bonus',
+          payDay: 'Payday',
+          payDayHint: 'Day of the month. The bell reminds you the day before and on the day.',
         },
         debts: {
           title: 'Debts and payments',
@@ -117,6 +128,15 @@ export default {
         unsaved: 'Есть несохранённые изменения',
         loadFailed: 'Не удалось загрузить финансы.',
         confirmRemoveSalary: 'Удалить сотрудника? Его месячные оплаты тоже удалятся после сохранения.',
+        reminders: {
+          title: 'Напоминания об оплате',
+          empty: 'На сегодня и завтра оплат нет.',
+          today: 'Сегодня',
+          tomorrow: 'Завтра',
+          salary: 'Выплатить зарплату',
+          debt: 'Оплатить долг',
+          income: 'Ожидаемая оплата',
+        },
         payments: {
           open: 'Месячные оплаты',
           close: 'Скрыть месячные оплаты',
@@ -150,6 +170,8 @@ export default {
           card: 'На карту',
           cash: 'Наличные',
           bonus: 'Бонусы',
+          payDay: 'День выплаты',
+          payDayHint: 'Число месяца. Колокольчик напомнит за день и в этот же день.',
         },
         debts: {
           title: 'Долги и оплаты',
@@ -215,6 +237,15 @@ export default {
         unsaved: 'Yadda saxlanmamış dəyişikliklər var',
         loadFailed: 'Maliyyə məlumatı yüklənmədi.',
         confirmRemoveSalary: 'İşçi silinsin? Yadda saxladıqdan sonra aylıq ödənişləri də silinəcək.',
+        reminders: {
+          title: 'Ödəniş xatırlatmaları',
+          empty: 'Bu gün və sabah üçün ödəniş yoxdur.',
+          today: 'Bu gün',
+          tomorrow: 'Sabah',
+          salary: 'Maaşı ödə',
+          debt: 'Borcu ödə',
+          income: 'Gözlənilən ödəniş',
+        },
         payments: {
           open: 'Aylıq ödənişlər',
           close: 'Aylıq ödənişləri gizlət',
@@ -248,6 +279,8 @@ export default {
           card: 'Kart',
           cash: 'Nağd',
           bonus: 'Bonus',
+          payDay: 'Ödəniş günü',
+          payDayHint: 'Ayın günü. Zəng bir gün əvvəl və həmin gün xatırladır.',
         },
         debts: {
           title: 'Borclar və ödənişlər',
