@@ -19,6 +19,7 @@ export default {
         unsaved: 'You have unsaved changes',
         loadFailed: 'Could not load the finance sheet.',
         confirmRemoveSalary: 'Remove this employee? Their monthly payments are deleted too after you save.',
+        filter: { label: 'Filter', open: 'Pending', all: 'All', empty: 'Nothing here with this filter.' },
         reminders: {
           title: 'Payment reminders',
           empty: 'Nothing to pay today or tomorrow.',
@@ -128,6 +129,7 @@ export default {
         unsaved: 'Есть несохранённые изменения',
         loadFailed: 'Не удалось загрузить финансы.',
         confirmRemoveSalary: 'Удалить сотрудника? Его месячные оплаты тоже удалятся после сохранения.',
+        filter: { label: 'Фильтр', open: 'В ожидании', all: 'Все', empty: 'По этому фильтру ничего нет.' },
         reminders: {
           title: 'Напоминания об оплате',
           empty: 'На сегодня и завтра оплат нет.',
@@ -237,6 +239,7 @@ export default {
         unsaved: 'Yadda saxlanmamış dəyişikliklər var',
         loadFailed: 'Maliyyə məlumatı yüklənmədi.',
         confirmRemoveSalary: 'İşçi silinsin? Yadda saxladıqdan sonra aylıq ödənişləri də silinəcək.',
+        filter: { label: 'Filtr', open: 'Gözləmədə', all: 'Hamısı', empty: 'Bu filtr üzrə heç nə yoxdur.' },
         reminders: {
           title: 'Ödəniş xatırlatmaları',
           empty: 'Bu gün və sabah üçün ödəniş yoxdur.',
