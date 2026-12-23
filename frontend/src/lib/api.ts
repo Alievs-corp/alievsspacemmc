@@ -178,6 +178,8 @@ export interface FinanceSalary {
   card: number;
   cash: number;
   bonus: number;
+  /** Day of the month the salary is paid (1–31); 0 or missing means not set. */
+  payDay?: number;
   description: string;
 }
 

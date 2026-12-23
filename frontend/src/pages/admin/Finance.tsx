@@ -5,6 +5,7 @@ import { useI18n } from '@/contexts/I18nContext';
 import { ErrorState, LoadingRows, btn, errorMessage } from '@/components/admin/ui';
 import { cn } from '@/lib/utils';
 import { MonthlyPayments, type PayRow } from './FinancePayments';
+import { FINANCE_CHANGED } from '@/lib/financeReminders';
 import { num, sum, uid } from './financeUtils';
 import { DealsSection, type DealRow, type SettleRow } from './FinanceDeals';
 
@@ -12,12 +13,18 @@ import { DealsSection, type DealRow, type SettleRow } from './FinanceDeals';
  * Amounts are kept as the text the user typed (so "0." and "12,5" can be
  * entered) and turned into numbers only for totals and when saving.
  */
-interface SalaryRow { id: string; name: string; card: string; cash: string; bonus: string; description: string }
+interface SalaryRow { id: string; name: string; card: string; cash: string; bonus: string; payDay: string; description: string }
 interface Sheet { currency: string; salaries: SalaryRow[]; payments: PayRow[]; debts: DealRow[]; income: DealRow[] }
 
 export type FinanceSection = 'salaries' | 'debts' | 'income';
 
 const CURRENCIES = ['AZN', 'USD', 'EUR', 'RUB', 'TRY', 'GEL'];
+
+/** Day of the month, 1–31; 0 when empty or not a day. */
+const toPayDay = (s: string) => {
+  const n = Math.trunc(num(s));
+  return n >= 1 && n <= 31 ? n : 0;
+};
 
 const txt = (n: number) => (n ? String(n) : '');
 
@@ -41,7 +48,7 @@ const toSettlements = (r: DealRow): FinanceSettlement[] =>
 
 const toSheet = (f: Finance): Sheet => ({
   currency: f.currency || 'AZN',
-  salaries: (f.salaries || []).map((r) => ({ id: r.id || uid(), name: r.name, card: txt(r.card), cash: txt(r.cash), bonus: txt(r.bonus), description: r.description || '' })),
+  salaries: (f.salaries || []).map((r) => ({ id: r.id || uid(), name: r.name, card: txt(r.card), cash: txt(r.cash), bonus: txt(r.bonus), payDay: txt(r.payDay ?? 0), description: r.description || '' })),
   payments: (f.payments || []).map((r) => ({ id: r.id || uid(), salaryId: r.salaryId, month: r.month, date: r.date, amount: txt(r.amount), description: r.description || '' })),
   debts: (f.debts || []).map((r) => toDeal(r, 'payment')),
   income: (f.income || []).map((r) => toDeal(r, 'income')),
@@ -51,7 +58,7 @@ const toSheet = (f: Finance): Sheet => ({
 const toFinance = (s: Sheet): Finance => {
   const salaries = s.salaries
     .filter((r) => r.name.trim() || num(r.card) || num(r.cash) || num(r.bonus))
-    .map((r) => ({ id: r.id, name: r.name.trim(), card: num(r.card), cash: num(r.cash), bonus: num(r.bonus), description: r.description.trim() }));
+    .map((r) => ({ id: r.id, name: r.name.trim(), card: num(r.card), cash: num(r.cash), bonus: num(r.bonus), payDay: toPayDay(r.payDay), description: r.description.trim() }));
   const kept = new Set(salaries.map((r) => r.id));
   return {
     currency: s.currency,
@@ -182,6 +189,7 @@ export function FinanceSheet({ section, hidden = false }: { section: FinanceSect
       setSheet(toSheet(await api.admin.updateFinance(toFinance(sheet))));
       setDirty(false);
       setSaved(true);
+      window.dispatchEvent(new Event(FINANCE_CHANGED));
       setTimeout(() => setSaved(false), 2500);
     } catch (err) {
       setSaveError(errorMessage(err, t('admin.failedToSave')));
@@ -205,7 +213,7 @@ export function FinanceSheet({ section, hidden = false }: { section: FinanceSect
   const m = (n: number) => money(n, cur);
   const S = 'panel.finance.salaries.';
 
-  const salCols = 'md:grid-cols-[minmax(0,1.3fr)_minmax(0,.8fr)_minmax(0,.8fr)_minmax(0,.8fr)_minmax(0,.9fr)_minmax(0,1.6fr)_2rem]';
+  const salCols = 'md:grid-cols-[minmax(0,1.3fr)_minmax(0,.8fr)_minmax(0,.8fr)_minmax(0,.8fr)_minmax(0,.9fr)_minmax(0,.7fr)_minmax(0,1.5fr)_2rem]';
 
   return (
     <div className={cn('fin space-y-3 pb-20 sm:space-y-6 sm:pb-24', hidden && 'hidden')}>
@@ -230,7 +238,7 @@ export function FinanceSheet({ section, hidden = false }: { section: FinanceSect
                 <CalendarDays className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> {t('panel.finance.payments.open')}
               </button>
             }
-            onAdd={() => edit((x) => ({ ...x, salaries: [...x.salaries, { id: uid(), name: '', card: '', cash: '', bonus: '', description: '' }] }))}
+            onAdd={() => edit((x) => ({ ...x, salaries: [...x.salaries, { id: uid(), name: '', card: '', cash: '', bonus: '', payDay: '', description: '' }] }))}
             totals={[
               { label: t(S + 'card'), value: m(totals.card) }, { label: t(S + 'cash'), value: m(totals.cash) },
               { label: t(S + 'bonus'), value: m(totals.bonus) }, { label: t('panel.finance.total'), value: m(totals.all) },
@@ -240,7 +248,7 @@ export function FinanceSheet({ section, hidden = false }: { section: FinanceSect
               <p className="py-3 text-center text-xs text-text-subtle sm:py-4 sm:text-sm">{t(S + 'empty')}</p>
             ) : (
               <div className="space-y-2 sm:space-y-3">
-                <HeaderRow cols={salCols} labels={[t(S + 'employee'), t(S + 'card'), t(S + 'cash'), t(S + 'bonus'), t('panel.finance.total'), t('panel.finance.description'), '']} />
+                <HeaderRow cols={salCols} labels={[t(S + 'employee'), t(S + 'card'), t(S + 'cash'), t(S + 'bonus'), t('panel.finance.total'), t(S + 'payDay'), t('panel.finance.description'), '']} />
                 {sheet.salaries.map((r, i) => (
                   <div key={r.id} className={cn('relative grid grid-cols-6 gap-x-2 gap-y-1.5 rounded-md border border-border bg-surface-2/40 p-2 md:grid-cols-none md:items-center md:gap-3 md:border-0 md:bg-transparent md:p-0', salCols)}>
                     <Cell label={t(S + 'employee')} className="col-span-6 pr-8 md:col-span-1 md:pr-0"><input className="field" value={r.name} onChange={(e) => patch(i, { name: e.target.value })} aria-label={t(S + 'employee')} /></Cell>
@@ -251,7 +259,14 @@ export function FinanceSheet({ section, hidden = false }: { section: FinanceSect
                       <span className="text-text-subtle md:hidden">{t('panel.finance.total')}</span>
                       <output className="block px-1 font-mono text-text">{m(num(r.card) + num(r.cash) + num(r.bonus))}</output>
                     </div>
-                    <Cell label={t('panel.finance.description')} className="col-span-6 md:col-span-1"><input className="field" value={r.description} onChange={(e) => patch(i, { description: e.target.value })} aria-label={t('panel.finance.description')} /></Cell>
+                    <Cell label={t(S + 'payDay')} className="col-span-2 md:col-span-1">
+                      <input className="field" inputMode="numeric" maxLength={2} value={r.payDay} placeholder="1–31" title={t(S + 'payDayHint')} aria-label={t(S + 'payDay')}
+                        onChange={(e) => {
+                          const v = e.target.value.replace(/\D/g, '');
+                          if (v === '' || Number(v) <= 31) patch(i, { payDay: v });
+                        }} />
+                    </Cell>
+                    <Cell label={t('panel.finance.description')} className="col-span-4 md:col-span-1"><input className="field" value={r.description} onChange={(e) => patch(i, { description: e.target.value })} aria-label={t('panel.finance.description')} /></Cell>
                     <button type="button" onClick={() => removeSalary(i)} aria-label={t('panel.finance.remove')} title={t('panel.finance.remove')}
                       className="absolute right-1 top-1 grid h-7 w-7 place-items-center rounded-md text-text-subtle transition-colors hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus md:static md:h-8 md:w-8 md:justify-self-end">
                       <Trash2 className="h-4 w-4" />
