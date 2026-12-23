@@ -3,7 +3,7 @@ import { Check, ChevronDown, Plus, Trash2 } from 'lucide-react';
 import { useI18n } from '@/contexts/I18nContext';
 import { btn } from '@/components/admin/ui';
 import { cn } from '@/lib/utils';
-import { num, sum, uid } from './financeUtils';
+import { dealState, matchesFilter, sum, uid, type DealFilter } from './financeUtils';
 
 export interface SettleRow { id: string; date: string; amount: string; description: string }
 export interface DealRow { id: string; name: string; amount: string; date: string; description: string; settlements: SettleRow[] }
@@ -15,10 +15,13 @@ const today = () => {
 
 const rowCols = 'md:grid-cols-[minmax(0,1.3fr)_minmax(0,.8fr)_minmax(9.5rem,1fr)_minmax(0,1.4fr)_minmax(0,1.5fr)_auto]';
 
+const FILTERS: DealFilter[] = ['open', 'none', 'partial', 'done', 'all'];
+
 /**
  * Debts (money we owe) and expected payments (money owed to us) work the same
  * way: each entry has a full amount, and money can be marked as paid / received
- * in parts. The stats on top are only about these entries, never salaries.
+ * in parts. The stats on top cover the entries the filter shows, never salaries.
+ * Fully settled entries are hidden by default.
  */
 export function DealsSection({
   ns, rows, onRows, currency, tone,
@@ -33,21 +36,36 @@ export function DealsSection({
 }) {
   const { t } = useI18n();
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [filter, setFilter] = useState<DealFilter>('open');
+  /**
+   * Rows edited under the current filter stay visible, so one does not vanish
+   * while its amount is being typed. Saving gives rows new ids, which ends this.
+   */
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const touch = (id: string) => setTouched((x) => (x[id] ? x : { ...x, [id]: true }));
+  const pickFilter = (f: DealFilter) => { setFilter(f); setTouched({}); };
   const money = (n: number) => `${n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} ${currency}`;
 
-  const calc = rows.map((r) => {
-    const total = num(r.amount);
-    const done = sum(r.settlements.map((x) => num(x.amount)));
-    return { r, total, done, left: Math.max(total - done, 0) };
-  });
+  const all = rows.map((r) => ({ r, ...dealState(r) }));
+  const calc = all.filter((c) => touched[c.r.id] || matchesFilter(c.status, filter));
   const total = sum(calc.map((c) => c.total));
   const done = sum(calc.map((c) => c.done));
   const left = sum(calc.map((c) => c.left));
   const pct = total > 0 ? Math.min(100, Math.round((Math.min(done, total) / total) * 100)) : 0;
 
-  const patch = (id: string, p: Partial<DealRow>) => onRows(rows.map((r) => (r.id === id ? { ...r, ...p } : r)));
-  const setSettle = (id: string, next: (s: SettleRow[]) => SettleRow[]) =>
+  const patch = (id: string, p: Partial<DealRow>) => {
+    touch(id);
+    onRows(rows.map((r) => (r.id === id ? { ...r, ...p } : r)));
+  };
+  const setSettle = (id: string, next: (s: SettleRow[]) => SettleRow[]) => {
+    touch(id);
     onRows(rows.map((r) => (r.id === id ? { ...r, settlements: next(r.settlements) } : r)));
+  };
+  const addRow = () => {
+    const id = uid();
+    touch(id);
+    onRows([...rows, { id, name: '', amount: '', date: '', description: '', settlements: [] }]);
+  };
   const addSettle = (r: DealRow, amount: number) => {
     setSettle(r.id, (s) => [...s, { id: uid(), date: today(), amount: amount > 0 ? String(Math.round(amount * 100) / 100) : '', description: '' }]);
     setOpen((o) => ({ ...o, [r.id]: true }));
@@ -64,11 +82,12 @@ export function DealsSection({
     </div>
   );
 
-  const status = (c: (typeof calc)[number]) => {
-    if (c.total > 0 && c.left <= 0.005 && c.done > 0) return { text: t(ns + 'statusDone'), cls: 'bg-success/15 text-success' };
-    if (c.done > 0) return { text: t(ns + 'statusPartial'), cls: 'bg-warning/15 text-warning' };
-    return { text: t(ns + 'statusNone'), cls: 'bg-surface-3 text-text-muted' };
+  const STATUS = {
+    done: { text: t(ns + 'statusDone'), cls: 'bg-success/15 text-success' },
+    partial: { text: t(ns + 'statusPartial'), cls: 'bg-warning/15 text-warning' },
+    none: { text: t(ns + 'statusNone'), cls: 'bg-surface-3 text-text-muted' },
   };
+  const filterLabel = (f: DealFilter) => (f === 'open' || f === 'all' ? t(`panel.finance.filter.${f}`) : STATUS[f].text);
 
   return (
     <section className="card space-y-3 p-3 sm:space-y-4 sm:p-5">
@@ -79,14 +98,24 @@ export function DealsSection({
         </div>
         <button
           type="button"
-          onClick={() => onRows([...rows, { id: uid(), name: '', amount: '', date: '', description: '', settlements: [] }])}
+          onClick={addRow}
           className={cn(btn.primary, 'px-2.5 py-1.5 text-xs sm:px-3.5 sm:py-2 sm:text-sm')}
         >
           <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> {t(ns + 'add')}
         </button>
       </div>
 
-      {/* Overall stats: updates as payments are marked */}
+      <div role="group" aria-label={t('panel.finance.filter.label')} className="flex flex-wrap gap-1.5">
+        {FILTERS.map((f) => (
+          <button key={f} type="button" aria-pressed={filter === f} onClick={() => pickFilter(f)}
+            className={cn('rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus sm:px-3 sm:py-1.5 sm:text-sm',
+              filter === f ? 'border-primary bg-primary text-on-primary' : 'border-border bg-surface-2 text-text-muted hover:bg-surface-3 hover:text-text')}>
+            {filterLabel(f)} <span className="font-mono opacity-80">{all.filter((c) => matchesFilter(c.status, f)).length}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Stats of the entries shown: they follow the filter and update as payments are marked */}
       <div className="space-y-2 rounded-md border border-border bg-surface-2/40 p-2.5 sm:p-4">
         <dl className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-x-10">
           {stat(t(ns + 'totalLabel'), money(total))}
@@ -98,8 +127,8 @@ export function DealsSection({
         </div>
       </div>
 
-      {rows.length === 0 ? (
-        <p className="py-4 text-center text-sm text-text-subtle">{t(ns + 'empty')}</p>
+      {calc.length === 0 ? (
+        <p className="py-4 text-center text-sm text-text-subtle">{rows.length === 0 ? t(ns + 'empty') : t('panel.finance.filter.empty')}</p>
       ) : (
         <div className="space-y-2 sm:space-y-3">
           <div className={cn('hidden gap-3 px-1 text-xs uppercase tracking-wider text-text-subtle md:grid', rowCols)}>
@@ -112,7 +141,7 @@ export function DealsSection({
           </div>
           {calc.map((c) => {
             const { r } = c;
-            const st = status(c);
+            const st = STATUS[c.status];
             const isOpen = !!open[r.id];
             return (
               <div key={r.id} className="rounded-md border border-border bg-surface-2/40 p-2 sm:p-3 md:border-0 md:bg-transparent md:p-0">
