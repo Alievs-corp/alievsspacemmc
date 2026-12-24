@@ -603,10 +603,10 @@ function PublicationEditor({ item, pub, busy, readOnly, onAct, onDirty }: {
               {media.map((m, i) => (
                 <li key={m.rootId} className="relative">
                   <MediaThumb media={m} className="h-20 w-20 rounded-md" />
-                  <span className="absolute left-1 top-1 rounded bg-black/60 px-1 text-[10px] text-white">{i + 1}</span>
+                  <span className="absolute left-1 top-1 rounded bg-[#000]/60 px-1 text-[10px] text-[#fff]">{i + 1}</span>
                   {editable && (
                     <button type="button" onClick={() => setMedia(media.filter((x) => x.rootId !== m.rootId))} aria-label={t('crm.remove', 'Remove')}
-                      className="absolute right-1 top-1 rounded-full bg-black/60 p-0.5 text-white hover:bg-danger"><X className="h-3 w-3" /></button>
+                      className="absolute right-1 top-1 rounded-full bg-[#000]/60 p-0.5 text-[#fff] hover:bg-danger"><X className="h-3 w-3" /></button>
                   )}
                 </li>
               ))}
@@ -731,7 +731,7 @@ function ApprovalPanel({ item, busy, readOnly, onAct, tick }: { item: ContentIte
             return (
               <li key={i} className="flex items-center gap-2 text-sm">
                 <span className={cn('inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold',
-                  done ? 'bg-success text-white' : active ? 'bg-warning text-white' : 'bg-surface-3 text-text-subtle')}>
+                  done ? 'bg-success text-[#fff]' : active ? 'bg-warning text-[#fff]' : 'bg-surface-3 text-text-subtle')}>
                   {done ? <Check className="h-3 w-3" /> : i + 1}
                 </span>
                 <span className={cn(active ? 'font-medium text-text' : 'text-text-muted')}>{stepLabel(s.name)}</span>

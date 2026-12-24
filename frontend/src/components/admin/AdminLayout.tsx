@@ -14,6 +14,7 @@ import type { Permission } from '@/lib/api';
 import { roleLabel } from './ui';
 import { LanguageModal } from './LanguageModal';
 import { FinanceBell } from './FinanceBell';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import logoMark from '../../assets/images/logo-dark.png';
 
 interface AdminLayoutProps {
@@ -121,11 +122,11 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const activeItem = groups.flatMap((g) => g.items).reverse().find((i) => isActive(i.path, i.exact));
 
   return (
-    <div className="flex min-h-dvh bg-bg text-text">
+    <div className="workspace flex min-h-dvh bg-bg text-text">
       {/* Mobile scrim */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-30 bg-[#000]/60 lg:hidden"
           onClick={() => setMobileOpen(false)}
           aria-hidden
         />
@@ -144,7 +145,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         {/* Brand */}
         <div className={cn('flex h-16 items-center border-b border-border px-4', collapsed && 'lg:justify-center lg:px-0')}>
           <Link to="/panel" className="flex min-w-0 items-center gap-2.5">
-            <img src={logoMark} alt="" className="h-8 w-8 shrink-0 object-contain" />
+            <img src={logoMark} alt="" className="brand-mark h-8 w-8 shrink-0 object-contain" />
             {!collapsed && (
               <span className="min-w-0">
                 <span className="block font-display text-base font-semibold leading-none text-text">ALIEVS</span>
@@ -237,6 +238,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
 
           <div className="flex items-center gap-1.5 sm:gap-2">
             {isSuperAdmin && <FinanceBell />}
+            <ThemeToggle />
             <Link
               to="/crm"
               className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-2 text-sm text-text-muted transition-colors hover:bg-surface-3 hover:text-text"

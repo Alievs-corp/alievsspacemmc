@@ -94,7 +94,7 @@ export function UserDrawer({ user, onClose, onChange }: UserDrawerProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="user-drawer-title">
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-[#000]/60" onClick={onClose} aria-hidden />
       <div className="relative flex h-full w-full max-w-md flex-col border-l border-border bg-surface shadow-2xl">
         <div className="flex items-start justify-between gap-3 border-b border-border p-5">
           <div className="min-w-0">

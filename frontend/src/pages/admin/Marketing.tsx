@@ -154,7 +154,7 @@ export function AdminMarketing() {
         <LocaleTabs locales={supportedLocales} active={loc} onChange={(c) => setLoc(c as Locale)} />
       </div>
 
-      {error && <div className="rounded-md border border-red-800 bg-red-900/20 p-3 text-sm text-red-400">{error}</div>}
+      {error && <div className="rounded-md border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>}
 
       <p className="rounded-md border border-surface-3 bg-surface-2/40 px-3 py-2 text-xs text-text-subtle">{t('panel.marketing.shared')}</p>
 
@@ -249,7 +249,7 @@ export function AdminMarketing() {
                     ) : (
                       <ImageIcon className="h-8 w-8 text-text-subtle" />
                     )}
-                    <span className={cn('absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-medium', isVideo ? 'bg-primary text-on-primary' : 'bg-black/60 text-white')}>
+                    <span className={cn('absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-medium', isVideo ? 'bg-primary text-on-primary' : 'bg-[#000]/60 text-[#fff]')}>
                       {isVideo ? t('panel.marketing.video') : t('panel.marketing.photo')}
                     </span>
                   </div>
@@ -314,7 +314,7 @@ function RowActions({ onUp, onDown, onRemove, first, last }: { onUp: () => void;
       <button type="button" className={btn} onClick={onDown} disabled={last} aria-label={t('panel.marketing.moveDown')} title={t('panel.marketing.moveDown')}>
         <ArrowDown className="h-4 w-4" />
       </button>
-      <button type="button" className={cn(btn, 'hover:border-red-800 hover:text-red-400')} onClick={onRemove} aria-label={t('panel.marketing.remove')} title={t('panel.marketing.remove')}>
+      <button type="button" className={cn(btn, 'hover:border-danger/40 hover:text-danger')} onClick={onRemove} aria-label={t('panel.marketing.remove')} title={t('panel.marketing.remove')}>
         <Trash2 className="h-4 w-4" />
       </button>
     </div>
