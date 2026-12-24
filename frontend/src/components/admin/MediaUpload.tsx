@@ -59,7 +59,7 @@ export function MediaUpload({ accept, onUploaded, label, folder = 'marketing', c
         <Upload className="h-4 w-4" />
         {busy ? `${t('panel.marketing.uploading')}${progress !== null && progress > 0 ? ` ${Math.round(progress * 100)}%` : ''}` : label}
       </button>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
     </div>
   );
 }

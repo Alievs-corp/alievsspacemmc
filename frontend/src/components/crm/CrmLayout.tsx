@@ -15,6 +15,7 @@ import type { CrmPermission } from '@/lib/crm';
 import { Avatar, roleName } from './ui';
 import { NotificationBell } from './notifications';
 import { CrmLanguageSwitcher } from './language';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import logoMark from '../../assets/images/logo-dark.png';
 
 interface NavItem {
@@ -116,8 +117,8 @@ export function CrmLayout({ children }: { children: ReactNode }) {
   const label = (i: NavItem) => (adminMode && i.adminLabelKey ? t(i.adminLabelKey, i.adminLabel) : t(i.labelKey, i.label));
 
   return (
-    <div className="flex min-h-dvh bg-bg text-text">
-      {mobileOpen && <div className="fixed inset-0 z-30 bg-black/60 lg:hidden" onClick={() => setMobileOpen(false)} aria-hidden />}
+    <div className="workspace flex min-h-dvh bg-bg text-text">
+      {mobileOpen && <div className="fixed inset-0 z-30 bg-[#000]/60 lg:hidden" onClick={() => setMobileOpen(false)} aria-hidden />}
 
       <aside
         className={cn(
@@ -127,7 +128,7 @@ export function CrmLayout({ children }: { children: ReactNode }) {
       >
         <div className="flex h-16 items-center border-b border-border px-4">
           <Link to="/crm" className="flex min-w-0 items-center gap-2.5">
-            <img src={logoMark} alt="" className="h-8 w-8 shrink-0 object-contain" />
+            <img src={logoMark} alt="" className="brand-mark h-8 w-8 shrink-0 object-contain" />
             <span className="min-w-0">
               <span className="block font-display text-base font-semibold leading-none text-text">ALIEVS</span>
               <span className="block font-mono text-[10px] uppercase tracking-wider text-text-subtle">{t('crm.brand', 'CRM System')}</span>
@@ -218,6 +219,7 @@ export function CrmLayout({ children }: { children: ReactNode }) {
                 <span className="hidden md:inline">{t('admin.panel', 'Admin Panel')}</span>
               </Link>
             )}
+            <ThemeToggle />
             <CrmLanguageSwitcher />
             <NotificationBell />
             <Link to="/profile" className="flex items-center gap-2 rounded-md px-1.5 py-1 hover:bg-surface-3" title={t('account.profile.title', 'My profile')}>

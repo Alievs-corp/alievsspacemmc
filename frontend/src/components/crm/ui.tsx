@@ -181,7 +181,7 @@ export function Drawer({ open, onClose, title, children, footer, wide }: {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50">
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-[#000]/60" onClick={onClose} aria-hidden />
       <aside
         role="dialog"
         aria-modal="true"

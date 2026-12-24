@@ -120,7 +120,7 @@ export function AdminAbout() {
       {isEmpty && !error && <ImportBuiltIn kind="about" onDone={loadAbout} />}
 
       {error && (
-        <div className="rounded-md bg-red-900/20 border border-red-800 p-3 text-sm text-red-400">
+        <div className="rounded-md bg-danger/10 border border-danger/40 p-3 text-sm text-danger">
           {error}
         </div>
       )}

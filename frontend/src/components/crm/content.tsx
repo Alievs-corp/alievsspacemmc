@@ -79,9 +79,9 @@ export function MediaThumb({ media, className }: { media: MediaFile | null | und
   }
   if (media.kind === 'video') {
     return (
-      <div className={cn('relative bg-black', className)}>
+      <div className={cn('relative bg-[#000]', className)}>
         <video src={`${fileUrl(media)}#t=0.1`} preload="metadata" muted playsInline className="h-full w-full object-cover" />
-        <Film className="absolute bottom-1 right-1 h-4 w-4 text-white drop-shadow" aria-hidden />
+        <Film className="absolute bottom-1 right-1 h-4 w-4 text-[#fff] drop-shadow" aria-hidden />
       </div>
     );
   }

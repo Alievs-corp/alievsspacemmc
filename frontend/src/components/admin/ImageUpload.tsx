@@ -77,7 +77,7 @@ export function ImageUpload({ value, onChange, folder = 'images', label }: Image
         <p className="text-sm text-text-subtle">Uploading...</p>
       )}
       {error && (
-        <p className="text-sm text-red-400">{error}</p>
+        <p className="text-sm text-danger">{error}</p>
       )}
     </div>
   );

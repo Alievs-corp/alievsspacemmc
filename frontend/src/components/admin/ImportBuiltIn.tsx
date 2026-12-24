@@ -30,7 +30,7 @@ export function ImportBuiltIn({ kind, onDone }: { kind: ImportKind; onDone: () =
     <div className="rounded-lg border border-primary/40 bg-primary/5 p-5">
       <h2 className="font-display text-base font-semibold text-text">{t('panel.siteImport.title')}</h2>
       <p className="mt-1 max-w-3xl text-sm text-text-subtle">{t('panel.siteImport.text')}</p>
-      {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+      {error && <p className="mt-3 text-sm text-danger">{error}</p>}
       <Button className="mt-4" onClick={run} disabled={busy}>
         <Download className="mr-2 h-4 w-4" />
         {busy ? t('panel.siteImport.busy') : t('panel.siteImport.button')}

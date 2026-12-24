@@ -73,7 +73,7 @@ export function FinanceBell() {
         <Bell className="h-5 w-5" />
         {items.length > 0 && (
           <span className={cn('absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[10px] font-semibold leading-none',
-            hasToday ? 'bg-danger text-white' : 'bg-warning text-black')}>
+            hasToday ? 'bg-danger text-[#fff]' : 'bg-warning text-black')}>
             {items.length > 99 ? '99+' : items.length}
           </span>
         )}

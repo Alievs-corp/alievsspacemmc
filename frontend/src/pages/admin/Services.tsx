@@ -151,7 +151,7 @@ export function AdminServices() {
       {services.length === 0 && !error && <ImportBuiltIn kind="services" onDone={loadServices} />}
 
       {error && (
-        <div className="rounded-md bg-red-900/20 border border-red-800 p-3 text-sm text-red-400">
+        <div className="rounded-md bg-danger/10 border border-danger/40 p-3 text-sm text-danger">
           {error}
         </div>
       )}
@@ -190,7 +190,7 @@ export function AdminServices() {
                         variant="ghost"
                         size="sm"
                         onClick={() => handleDelete(service.id)}
-                        className="text-red-400 hover:text-red-300"
+                        className="text-danger hover:text-danger/80"
                       >
                         {t('admin.delete')}
                       </Button>

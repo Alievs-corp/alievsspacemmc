@@ -173,6 +173,19 @@
   --icon-adaptive-filter: invert(1);
 }
 
+/* Admin and CRM print status colours as small text; the shared shades are
+   tuned for the dark ground and wash out on white. */
+:root[data-theme='light'] .workspace {
+  --color-success: #15713C;
+  --color-warning: #8A5600;
+  --color-danger:  #C22727;
+  --color-info:    #1F63B8;
+  /* Orange text on an orange tint needs the darker step; buttons follow with white type. */
+  --color-primary:        var(--color-orange-700);
+  --color-primary-hover:  var(--color-orange-800);
+  --color-on-primary:     #FFFFFF;
+}
+
 @keyframes reveal {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: none; }

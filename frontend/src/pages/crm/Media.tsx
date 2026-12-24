@@ -191,7 +191,7 @@ function MediaDrawer({ media, canManage, onClose, onChanged, onDeleted }: {
       </> : undefined}>
       <div className="space-y-5">
         {error && <Notice>{error}</Notice>}
-        <div className="overflow-hidden rounded-lg border border-border bg-black/80">
+        <div className="overflow-hidden rounded-lg border border-border bg-[#000]/80">
           {media.kind === 'image' && <img src={fileUrl(media)} alt={media.name} className="mx-auto max-h-[50vh] object-contain" />}
           {media.kind === 'video' && <video src={fileUrl(media)} controls playsInline className="mx-auto max-h-[50vh] w-full" />}
           {media.kind === 'document' && <MediaThumb media={media} className="h-48 w-full" />}

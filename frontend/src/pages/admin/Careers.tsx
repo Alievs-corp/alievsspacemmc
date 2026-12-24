@@ -218,7 +218,7 @@ export function AdminCareers() {
   return (
     <div className="space-y-8">
       {error && (
-        <div className="rounded-md bg-red-900/20 border border-red-800 p-3 text-sm text-red-400">
+        <div className="rounded-md bg-danger/10 border border-danger/40 p-3 text-sm text-danger">
           {error}
         </div>
       )}
@@ -258,8 +258,8 @@ export function AdminCareers() {
                       <span
                         className={`inline-flex rounded-full px-2 py-1 text-xs font-medium ${
                           career.status === 'Open'
-                            ? 'bg-green-100 text-green-800'
-                            : 'bg-gray-100 text-gray-800'
+                            ? 'bg-success/15 text-success'
+                            : 'bg-surface-3 text-text-muted'
                         }`}
                       >
                         {career.status === 'Open' ? t('admin.open') : t('admin.closed')}
@@ -276,7 +276,7 @@ export function AdminCareers() {
                           variant="ghost"
                           size="sm"
                           onClick={() => handleDeleteCareer(career.id)}
-                          className="text-red-400 hover:text-red-300"
+                          className="text-danger hover:text-danger/80"
                         >
                           {t('admin.delete')}
                         </Button>
@@ -457,7 +457,7 @@ export function AdminCareers() {
                           variant="ghost"
                           size="sm"
                           onClick={() => handleDeleteEmployee(employee.id)}
-                          className="text-red-400 hover:text-red-300"
+                          className="text-danger hover:text-danger/80"
                         >
                           {t('admin.delete')}
                         </Button>
